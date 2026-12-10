@@ -1,0 +1,15 @@
+{
+  "name": "memorymagnets-www",
+  "private": true,
+  "description": "Public site for memorymagnets.love: plain HTML in public/, published to the gh-pages branch.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:api": "node scripts/verify-api.mjs",
+    "predeploy": "yarn verify && yarn verify:api",
+    "deploy": "gh-pages --dist public --dotfiles --message \"Deploy www\""
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

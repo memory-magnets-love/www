@@ -1,0 +1,15 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAM_ID.BUNDLE_ID"],
+        "components": [
+          { "/": "/link", "comment": "magic sign-in links" },
+          { "/": "/link/", "comment": "magic sign-in links" },
+          { "/": "/redeem", "comment": "gift codes" },
+          { "/": "/redeem/", "comment": "gift codes" }
+        ]
+      }
+    ]
+  }
+}
