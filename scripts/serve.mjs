@@ -1,11 +1,11 @@
-// Serves public/ on http://localhost:8080 the way GitHub Pages does
+// Serves the site on http://localhost:8080 the way GitHub Pages does
 // (dir/ -> dir/index.html, unknown path -> 404.html). On localhost the
 // site's config.js talks to the local API at http://localhost:8000.
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 
-const root = new URL('../public/', import.meta.url).pathname;
+const root = new URL('../', import.meta.url).pathname;
 const port = Number(process.env.PORT || 8080);
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json' };
 

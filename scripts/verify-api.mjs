@@ -1,10 +1,10 @@
 // Gate before deploy: the production API must answer GET /api/plans with
 // subscription plans, since the pricing and gift pages are built from it.
 const base = 'https://api.memorymagnets.love';
-const config = await (await import('node:fs/promises')).readFile(new URL('../public/assets/config.js', import.meta.url), 'utf8');
+const config = await (await import('node:fs/promises')).readFile(new URL('../assets/config.js', import.meta.url), 'utf8');
 
 if (!config.includes(`'${base}'`)) {
-	console.error(`verify:api failed: public/assets/config.js does not point production at ${base}`);
+	console.error(`verify:api failed: assets/config.js does not point production at ${base}`);
 	process.exit(1);
 }
 

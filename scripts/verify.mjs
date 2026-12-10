@@ -1,4 +1,5 @@
-// Gate before deploy: fails loudly if the site in public/ is broken.
+// Fails loudly if the site is broken.
+// Run before merging to main, which is what GitHub Pages serves.
 //  - CNAME and .nojekyll are present (custom domain; .well-known served as-is)
 //  - every internal href/src resolves to a file
 //  - every page links the three policies Stripe reviewers look for
@@ -6,12 +7,13 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 
-const root = new URL('../public/', import.meta.url).pathname;
+const root = new URL('../', import.meta.url).pathname;
 const problems = [];
 
 async function walk(dir) {
 	const out = [];
 	for (const entry of await readdir(dir, { withFileTypes: true })) {
+		if (['.git', 'node_modules', 'scripts', 'well-known'].includes(entry.name)) continue;
 		const p = join(dir, entry.name);
 		out.push(...(entry.isDirectory() ? await walk(p) : [p]));
 	}
@@ -28,7 +30,7 @@ async function exists(path) {
 const files = await walk(root);
 
 for (const required of ['CNAME', '.nojekyll', 'index.html', '404.html']) {
-	if (!files.includes(join(root, required))) problems.push(`missing public/${required}`);
+	if (!files.includes(join(root, required))) problems.push(`missing ${required}`);
 }
 
 for (const file of files.filter((f) => f.endsWith('.html'))) {

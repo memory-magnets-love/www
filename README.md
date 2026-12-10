@@ -1,6 +1,6 @@
 # www
 
-Public site for [memorymagnets.love](https://memorymagnets.love): plain HTML, CSS and a little JS in `public/`, no build step. Published to the `gh-pages` branch with `yarn deploy`.
+Public site for [memorymagnets.love](https://memorymagnets.love): plain HTML, CSS and a little JS at the repo root, no build step. GitHub Pages serves `main`, so merging to main is deploying.
 
 ## Pages
 
@@ -16,15 +16,14 @@ Public site for [memorymagnets.love](https://memorymagnets.love): plain HTML, CS
 | `/signin/` | Email me a sign-in link | `POST /api/auth/links` |
 | `/terms/`, `/privacy/`, `/refunds/` | Policies (old `*.html` URLs redirect) | none |
 
-Prices are never written in the HTML: the API reads them from Stripe. `public/assets/config.js` holds the API base (localhost → `http://localhost:8000`, otherwise `https://api.memorymagnets.love`) and the store URLs.
+Prices are never written in the HTML: the API reads them from Stripe. `assets/config.js` holds the API base (localhost → `http://localhost:8000`, otherwise `https://api.memorymagnets.love`) and the store URLs.
 
-## Scripts
+## Scripts (run before merging to main)
 
-- `yarn dev`: serves `public/` on http://localhost:8080 like GitHub Pages does.
+- `yarn dev`: serves the site on http://localhost:8080 like GitHub Pages does.
 - `yarn verify`: CNAME and `.nojekyll` are present, internal links resolve, every page links the three policies, and `.well-known` has no placeholders.
 - `yarn verify:api`: production `GET /api/plans` answers with plans and gifts.
-- `yarn deploy`: runs both verify scripts first, then pushes `public/` (dotfiles included) to `gh-pages`.
 
 ## Universal links
 
-`well-known/` holds templates for `apple-app-site-association` and `assetlinks.json` (paths `/link` and `/redeem`). Once the app IDs exist, fill them in and copy the files to `public/.well-known/`. `yarn verify` refuses to deploy them with placeholders left in.
+`well-known/` holds templates for `apple-app-site-association` and `assetlinks.json` (paths `/link` and `/redeem`). Once the app IDs exist, fill them in and copy the files to `.well-known/`. `yarn verify` fails if they still hold placeholders.
