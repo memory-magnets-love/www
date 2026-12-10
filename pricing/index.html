@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plans and pricing | memorymagnets.love</title>
+<meta name="description" content="Monthly plans for 1 to 6 households. Each household gets a photo fridge magnet and a sheet of prints every month.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/config.js" defer></script>
+<script src="/assets/api.js" defer></script>
+<script src="/assets/pricing.js" defer></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">memory<span>magnets</span>.love</a>
+<nav><a href="/#how">How it works</a><a href="/pricing/">Pricing</a><a href="/gift/">Give a gift</a><a href="/signin/">Sign in</a></nav>
+</div></header>
+<main>
+<section><div class="wrap">
+<h1>Plans and pricing</h1>
+<p>One monthly price covers printing and postage. Every household on your plan gets one fridge magnet and one sheet of prints each month.</p>
+<div class="plans" data-plans aria-live="polite"><p class="note">Loading plans…</p></div>
+<form class="signup card" data-signup hidden>
+<h2>Start <span data-plan-name></span></h2>
+<label>Your email <span class="note">(optional, Checkout asks if you leave it out)</span><input type="email" name="email" autocomplete="email"></label>
+<p class="note">At checkout you enter your card and your own mailing address, which becomes your first household. You add the others in the app.</p>
+<button type="submit" class="button">Continue to checkout</button>
+<p class="error" data-error hidden></p>
+</form>
+<p class="note">Prices in US dollars. Checkout can charge you in your local currency. Billed monthly through Stripe until you cancel; see our <a href="/refunds/">refund and cancellation policy</a>.</p>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p><a href="/terms/">Terms of Service</a><a href="/privacy/">Privacy Policy</a><a href="/refunds/">Refunds &amp; Cancellation</a><a href="mailto:hello@memorymagnets.love">hello@memorymagnets.love</a></p>
+<p>&copy; 2026 Tarek Adam, doing business as MemoryMagnets.love. Manitoba, Canada.</p>
+</div></footer>
+</body>
+</html>

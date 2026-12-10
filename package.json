@@ -1,0 +1,10 @@
+{
+  "name": "memorymagnets-www",
+  "private": true,
+  "description": "Public site for memorymagnets.love: plain HTML at the repo root, served by GitHub Pages from main.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs",
+    "verify:api": "node scripts/verify-api.mjs"
+  }
+}
